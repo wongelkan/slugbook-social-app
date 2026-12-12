@@ -1,0 +1,43 @@
+{
+  "name": "slugbook-backend",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Slugbook REST API (Express + PostgreSQL)",
+  "private": true,
+  "dependencies": {
+    "bcrypt": "*",
+    "body-parser": "*",
+    "cors": "*",
+    "dotenv": "*",
+    "express": "*",
+    "express-openapi-validator": "*",
+    "js-yaml": "*",
+    "jsonwebtoken": "*",
+    "pg": "*",
+    "swagger-ui-express": "*",
+    "ws": "*"
+  },
+  "devDependencies": {
+    "@eslint/js": "*",
+    "@vitest/coverage-v8": "*",
+    "eslint": "*",
+    "eslint-config-google": "*",
+    "eslint-plugin-jsdoc": "*",
+    "globals": "8",
+    "jscpd": "*",
+    "node-fetch": "*",
+    "nodemon": "*",
+    "strip-comments": "*",
+    "supertest": "*",
+    "vite-plugin-eslint": "*",
+    "vitest": "*"
+  },
+  "scripts": {
+    "db:seed": "node scripts/seed-dev.js",
+    "cpd": "jscpd src test --silent",
+    "lint": "eslint src test --no-inline-config --report-unused-disable-directives --max-warnings 0",
+    "start": "nodemon src/server.js",
+    "test": "vitest run --no-file-parallelism --testTimeout=2000 --coverage",
+    "qtest": "(npm run lint -- --fix) && (npm run cpd) && (npm test)"
+  }
+}

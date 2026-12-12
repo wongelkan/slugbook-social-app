@@ -1,0 +1,16 @@
+# local postgres for development and tests
+# the sql files run in order the first time the container starts
+services:
+  db:
+    image: postgres:16
+    container_name: slugbook-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/databases.sql:/docker-entrypoint-initdb.d/1-databases.sql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/2-schema.sql
+      - ./sql/data.sql:/docker-entrypoint-initdb.d/3-data.sql
